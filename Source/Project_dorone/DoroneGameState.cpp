@@ -2,11 +2,12 @@
 
 
 #include "DoroneGameState.h"
+#include"Net/UnrealNetwork.h"
 
 void ADoroneGameState::GetLifetimeReplicatedProps
-(TArray < FLifetimeProperty>& OutLifetimeProps)
+(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {
-	Super::getLifetimereplicatedProps(OutLifetimeProps);
+	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 	DOREPLIFETIME(ADoroneGameState, RaceState);
 }
 
@@ -14,7 +15,7 @@ void ADoroneGameState::SetRaceState(ERaceState NewState)
 {
 	if (!HasAuthority()) return;
 	RaceState = NewState;
-	Onrep_RaceState();	//	サーバー側でも呼ぶ
+	OnRep_RaceState();	//	サーバー側でも呼ぶ
 }
 
 void ADoroneGameState::OnRep_RaceState()

@@ -4,8 +4,8 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/GameModeBase.h"
-#include "DoroneGameMode.generated.h"
 #include "DoroneGameState.h"
+#include "DoroneGameMode.generated.h"
 
 /**
  * ‘JˆÚ‚ðŒˆ‚ß‚é
@@ -15,6 +15,8 @@ class PROJECT_DORONE_API ADoroneGameMode : public AGameModeBase
 {
 	GENERATED_BODY()
 public:
+	ADoroneGameMode();
+
 	virtual void BeginPlay()override;
 
 	UFUNCTION(BlueprintCallable, Category = "Race")
@@ -30,7 +32,7 @@ public:
 	void RaceOver();
 
 protected:
-	void SetRaceState(ERaceState NewState);
+	bool SetRaceState(ERaceState NewState);
 	bool CanTransitionTo(ERaceState NewState)const;
 
 	FTimerHandle CountdownTimeHandle;

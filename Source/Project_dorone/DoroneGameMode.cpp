@@ -3,6 +3,12 @@
 
 #include "DoroneGameMode.h"
 
+//	コンストラクタ
+ADoroneGameMode::ADoroneGameMode()
+{
+	GameStateClass = ADoroneGameState::StaticClass();
+}
+
 void ADoroneGameMode::BeginPlay()
 {
 	Super::BeginPlay();
@@ -30,18 +36,21 @@ bool ADoroneGameMode::CanTransitionTo(ERaceState NewState)const
 	return false;
 }
 
-void ADoroneGameMode::SetRaceState(ERaceState NewState)
+bool ADoroneGameMode::SetRaceState(ERaceState NewState)
 {
-	if (!CanTransitionTo) return;
-	if (ADoroneGameState* GS = GetGameState<ADoroneGameState>())
-	{
-		GS->SetRaceState(NewState);
-	}
+	if (!CanTransitionTo(NewState)) return false;
+	ADoroneGameState* GS = GetGameState<ADoroneGameState>();
+	if (!GS) return false;
+
+	GS->SetRaceState(NewState);
+	return true;
+	
 }
 
 void ADoroneGameMode::StartCountdown()
 {
-	SetRaceState(ERaceState::Countdown);
+	if (!SetRaceState(ERaceState::Countdown))
+		return;
 	Countdownremaining = 3;
 	GetWorldTimerManager().SetTimer(CountdownTimeHandle, this,
 		&ADoroneGameMode::TickCountdown, 1.0f, true);

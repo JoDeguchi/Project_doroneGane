@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GameFramework/GameModeBase.h"
+#include "GameFramework/GameStateBase.h"
 #include "DoroneGameState.generated.h"
 
 UENUM(BlueprintType)
@@ -11,7 +11,7 @@ enum class ERaceState :uint8
 {
 	Waiting		UMETA(DisplayName = "Waiting"),
 	Countdown	UMETA(DisplayName = "Countdown"),
-	Racing		UMETA(DisplayName"Racing"),
+	Racing		UMETA(DisplayName = "Racing"),
 	Finished	UMETA(DisplayName = "Finished"),
 	RaceOver	UMETA(DisplayName = "RaceOver")
 
@@ -21,12 +21,12 @@ enum class ERaceState :uint8
  * 
  */
 UCLASS()
-class PROJECT_DORONE_API ADoroneGameState : public AGameModeBase
+class PROJECT_DORONE_API ADoroneGameState : public AGameStateBase
 {
 	GENERATED_BODY()
 	
 public:
-	UPROPERTY(RaplicatedUsing=OnRep_RaceState,BlueprintReadOnly,
+	UPROPERTY(ReplicatedUsing = OnRep_RaceState, BlueprintReadOnly,
 		Category="Race")
 	ERaceState RaceState = ERaceState::Waiting;
 
@@ -36,6 +36,5 @@ public:
 	UFUNCTION()
 	void OnRep_RaceState();
 
-	virtual void GetLifetimeReplicatedProps(TArray < FLifetimeProperty
-	>& OutLifetimeProps)const override;
+	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps)const override;
 };
