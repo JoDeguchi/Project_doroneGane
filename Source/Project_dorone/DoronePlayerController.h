@@ -13,5 +13,11 @@ UCLASS()
 class PROJECT_DORONE_API ADoronePlayerController : public APlayerController
 {
 	GENERATED_BODY()
-	
+
+public:
+	UFUNCTION(BlueprintCallable, Category = "Race")
+	void SetRaceInputEnabled(bool bEnabled);
+
+private:
+	bool raceInputEnabled = true;
 };

@@ -2,6 +2,7 @@
 
 
 #include "DoroneGameMode.h"
+#include "DoronePlayerController.h"
 
 //	コンストラクタ
 ADoroneGameMode::ADoroneGameMode()
@@ -43,6 +44,13 @@ bool ADoroneGameMode::SetRaceState(ERaceState NewState)
 	if (!GS) return false;
 
 	GS->SetRaceState(NewState);
+	if (ADoronePlayerController* PC =
+		Cast<ADoronePlayerController>(GetWorld()->GetFirstPlayerController()))
+	{
+		//	レース中の時trueを引数としてプレイヤーを動かせるようにする
+		PC->SetRaceInputEnabled(NewState == ERaceState::Racing);
+	}
+
 	return true;
 	
 }
