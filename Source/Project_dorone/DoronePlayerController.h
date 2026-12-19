@@ -14,6 +14,9 @@ class PROJECT_DORONE_API ADoronePlayerController : public APlayerController
 {
 	GENERATED_BODY()
 
+protected:
+	virtual void BeginPlay()override;
+
 public:
 	UFUNCTION(BlueprintCallable, Category = "Race")
 	void SetRaceInputEnabled(bool bEnabled);
