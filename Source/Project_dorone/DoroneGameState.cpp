@@ -20,5 +20,6 @@ void ADoroneGameState::SetRaceState(ERaceState NewState)
 
 void ADoroneGameState::OnRep_RaceState()
 {
-	//	いったん空
+	//	ログ確認用
+	//UE_LOG(LogTemp, Warning, TEXT("RaceState:%s"),*StaticEnum<ERaceState>()->GetNameStringByValue((int64)RaceState));
 }
